@@ -16,10 +16,19 @@ SENTENCE = (
 )
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def write_entry(path: str = OUTPUT_PATH) -> None:
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(SENTENCE)
+
+
+def main() -> None:
+    write_entry()
 
 
 if __name__ == "__main__":
